@@ -1,0 +1,49 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '3.3.5'                  // 안정적인 3.3.5 버전 적용
+	id 'io.spring.dependency-management' version '1.1.6'
+}
+
+group = 'com.commerce'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(17)             // 자바 17 설정
+	}
+}
+
+configurations {
+	compileOnly {
+		extendsFrom annotationProcessor
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	// 1. Web 및 JPA 핵심 의존성 (올바른 명칭으로 수정)
+	implementation 'org.springframework.boot:spring-boot-starter-web'       // ❌ 기존 webmvc 부분을 이걸로 교체
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	implementation 'org.springframework.boot:spring-boot-starter-data-redis'
+
+	// 2. 데이터베이스 드라이버
+	runtimeOnly 'com.mysql:mysql-connector-j'
+
+	// 3. 편의성을 위한 롬복(Lombok) 설정
+	compileOnly 'org.projectlombok:lombok'
+	annotationProcessor 'org.projectlombok:lombok'
+
+	// 4. 테스트 도구
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+	// Redis 분산 락 구현을 위한 Redisson 스타터 추가
+	implementation 'org.redisson:redisson-spring-boot-starter:3.24.3'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
