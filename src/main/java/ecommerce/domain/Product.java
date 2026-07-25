@@ -37,4 +37,8 @@ public class Product extends BaseEntity {
         this.price = price;
         this.status = status;
     }
+    // 상품 상태 변경 (품절 처리 등)
+    public void changeStatus(String status) {
+        this.status = status;
+    }
 }
