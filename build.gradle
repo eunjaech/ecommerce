@@ -1,6 +1,6 @@
 plugins {
 	id 'java'
-	id 'org.springframework.boot' version '3.3.5'                  // 안정적인 3.3.5 버전 적용
+	id 'org.springframework.boot' version '3.3.5'                  
 	id 'io.spring.dependency-management' version '1.1.6'
 }
 
@@ -9,7 +9,7 @@ version = '0.0.1-SNAPSHOT'
 
 java {
 	toolchain {
-		languageVersion = JavaLanguageVersion.of(17)             // 자바 17 설정
+		languageVersion = JavaLanguageVersion.of(17)             
 	}
 }
 
@@ -25,7 +25,7 @@ repositories {
 
 dependencies {
 	// 1. Web 및 JPA 핵심 의존성 (올바른 명칭으로 수정)
-	implementation 'org.springframework.boot:spring-boot-starter-web'       // ❌ 기존 webmvc 부분을 이걸로 교체
+	implementation 'org.springframework.boot:spring-boot-starter-web'       
 	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
 	implementation 'org.springframework.boot:spring-boot-starter-data-redis'
 
