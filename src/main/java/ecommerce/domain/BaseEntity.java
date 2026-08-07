@@ -11,8 +11,8 @@ import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 import java.time.LocalDateTime;
 
 @Getter
-@MappedSuperclass
-@EntityListeners(AuditingEntityListener.class)
+@MappedSuperclass //상속받는 자식 클래스들한테 필드만 물려주는 역할
+@EntityListeners(AuditingEntityListener.class) //감시자 등록
 public abstract class BaseEntity {
 
     @CreatedDate

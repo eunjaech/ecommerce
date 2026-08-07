@@ -11,7 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class StockService {
 
     private final StockRepository stockRepository;
-    private final ProductService productService;   // ← 새로 주입
+    private final ProductService productService;
 
     @Transactional
     public void decreaseStock(Long productId, Integer quantity) {
@@ -20,8 +20,8 @@ public class StockService {
         stock.decrease(quantity);
         stockRepository.save(stock);
 
-        if (stock.getQuantity() == 0) {                          // ← 재고 소진 시
-            productService.changeProductStatus(productId, "SOLD_OUT");  // ← 상태 변경 + 캐시 무효화
+        if (stock.getQuantity() == 0) {                          // <- 재고 소진 시
+            productService.changeProductStatus(productId, "SOLD_OUT");  // <- 상태 변경 + 캐시 무효화
         }
     }
 }

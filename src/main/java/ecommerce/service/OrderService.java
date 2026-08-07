@@ -11,9 +11,9 @@ import java.util.concurrent.TimeUnit;
 public class OrderService {
 
     private final RedissonClient redissonClient;
-    private final StockService stockService;   // ← StockRepository 대신 StockService 주입
+    private final OrderProcessService orderProcessService;   // <- StockService 대신 이걸 호출
 
-    public void placeOrder(Long productId, Integer quantity) {
+    public void placeOrder(Long userId, Long productId, Integer quantity) {
         RLock lock = redissonClient.getLock("lock:product:" + productId);
 
         try {
@@ -23,7 +23,7 @@ public class OrderService {
                 throw new RuntimeException("현재 주문량이 많아 지연되고 있습니다. 잠시 후 다시 시도해 주세요.");
             }
 
-            stockService.decreaseStock(productId, quantity);   // ← 다른 빈을 통해 호출 = 프록시를 거침
+            orderProcessService.processOrder(userId, productId, quantity);   // ← 재고 차감 + 주문 기록, 한 트랜잭션
 
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
