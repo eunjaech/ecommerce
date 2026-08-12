@@ -47,7 +47,7 @@ services:
         condition: service_healthy
     environment:
       # Spring Boot 3.x 는 spring.datasource.* / spring.data.redis.* 프로퍼티를 사용
-      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3307/ecommerce?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Seoul
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/ecommerce?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Seoul
       SPRING_DATASOURCE_USERNAME: root
       SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-root1234}
       SPRING_DATA_REDIS_HOST: redis

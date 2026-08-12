@@ -1,6 +1,9 @@
 # ── Stage 1: Build ────────────────────────────────────────
 # Gradle 프로젝트 기준. Maven이면 하단 "Maven 버전" 참고.
-FROM eclipse-temurin:17-jdk-alpine AS build
+# alpine 대신 jammy를 쓰는 이유: alpine 이미지는 아키텍처별 지원이
+# 들쭉날쭉해서, M1/M2 맥(ARM64)에서 "no match for platform in manifest"
+# 에러가 날 수 있음. jammy(Ubuntu 기반)는 amd64/arm64를 모두 안정적으로 지원.
+FROM eclipse-temurin:17-jdk-jammy AS build
 WORKDIR /app
 
 COPY gradlew .
@@ -15,11 +18,11 @@ COPY src src
 RUN ./gradlew bootJar --no-daemon -x test
 
 # ── Stage 2: Run ──────────────────────────────────────────
-FROM eclipse-temurin:17-jre-alpine
+FROM eclipse-temurin:17-jre-jammy
 WORKDIR /app
 
 # root 권한 실행 방지 (보안 관례, 면접에서 언급 포인트)
-RUN addgroup -S spring && adduser -S spring -G spring
+RUN groupadd -r spring && useradd -r -g spring spring
 USER spring
 
 COPY --from=build /app/build/libs/*.jar app.jar
